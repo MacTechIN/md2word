@@ -25,6 +25,7 @@ This is a paragraph.
         full_text = []
         for para in doc.paragraphs:
             full_text.append(para.text)
+        print(f"DEBUG: Full text in docx: {full_text}")
         
         self.assertIn("Title", full_text)
         self.assertIn("This is a paragraph.", full_text)
