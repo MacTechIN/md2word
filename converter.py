@@ -1,5 +1,7 @@
 import markdown
 from docx import Document
+from docx.shared import Pt
+from docx.oxml.ns import qn
 from bs4 import BeautifulSoup
 import os
 
@@ -23,6 +25,14 @@ def convert_md_to_docx(md_text, output_path):
         
         # Create a new Word document
         doc = Document()
+        
+        # Set default font to Malgun Gothic for Korean support
+        style = doc.styles['Normal']
+        font = style.font
+        font.name = 'Malgun Gothic'
+        font.size = Pt(11)
+        # This is strictly required for East Asian fonts in Word
+        font._element.rPr.rFonts.set(qn('w:eastAsia'), 'Malgun Gothic')
         
         # Simple HTML to Docx mapping
         # This is a basic implementation. For complex styles, more logic is needed.
